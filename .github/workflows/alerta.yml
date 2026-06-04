@@ -1,0 +1,21 @@
+name: Alerta NTFY
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificacion:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar Hola Mundo
+        run: node hola.js
+
+      - name: Enviar notificacion
+        run: |
+          curl -d "Se realizo un push al repositorio practica-github-actions" https://ntfy.sh/devops-itla
